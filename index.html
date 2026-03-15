@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cattedrale di Palermo | Patrimonio UNESCO</title>
+    <meta name="description" content="Scopri la Cattedrale di Palermo, un simbolo senza tempo dello stile arabo-normanno. Esplora la storia, l'architettura e pianifica la tua visita.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <nav class="navbar glassmorphism">
+            <div class="logo">Duomo Di Palermo</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#discover">Scopri</a></li>
+                <li><a href="#visit">Visita</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <span class="eyebrow fade-up">Patrimonio dell'Umanità UNESCO</span>
+            <h1 class="title fade-up delay-1">Cattedrale di Palermo</h1>
+            <p class="subtitle fade-up delay-2">Un capolavoro assoluto dove arte normanna, islamica e gotica si fondono in un'unica, eterna armonia.</p>
+            <div class="cta-group fade-up delay-3">
+                <a href="#discover" class="btn btn-primary">Esplora la Cattedrale</a>
+                <a href="#visit" class="btn btn-outline">Info Visite</a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator fade-up delay-4">
+            <span>Scorri per scoprire</span>
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="discover" class="section dark-section reveal">
+            <div class="container split-layout">
+                <div class="text-content">
+                    <h2 class="section-title">Crocevia di Culture</h2>
+                    <p>Fondata nel 1185 dall'arcivescovo Gualtiero Offamilio, la Cattedrale della Santa Vergine Maria Assunta sorge sull'area di una precedente basilica paleocristiana, trasformata in moschea dai Saraceni e riconvertita poi al culto cristiano dai Normanni.</p>
+                    <p>Le sue cupole maiolicate, le torri merlate e gli archi intrecciati raccontano secoli di dominazioni, creando uno stile eclettico e magniloquente che rende questa basilica unica al mondo.</p>
+                </div>
+                <div class="image-content glass-card">
+                    <div class="stat-box">
+                        <h3>1185</h3>
+                        <p>Anno di fondazione</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>UNESCO</h3>
+                        <p>Patrimonio dal 2015</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="visit" class="section light-section reveal">
+            <div class="container text-center">
+                <h2 class="section-title">Pianifica la tua Esperienza</h2>
+                <div class="cards-grid">
+                    <div class="card glass-card-dark">
+                        <h3>Area Monumentale</h3>
+                        <p>Accesso alle Tombe Reali, al Tesoro, alla Cripta e ai Tetti panoramici per una vista mozzafiato su Palermo e sulla Conca d'Oro.</p>
+                        <button class="btn btn-sm btn-outline">Acquista Biglietto</button>
+                    </div>
+                    <div class="card glass-card-dark">
+                        <h3>Orari</h3>
+                        <p>Lunedì - Sabato: 09:00 - 17:30<br>Domenica: 09:00 - 13:00</p>
+                        <p class="note">*Gli orari possono variare nei giorni festivi</p>
+                    </div>
+                    <div class="card glass-card-dark">
+                        <h3>Dove Siamo</h3>
+                        <p>Corso Vittorio Emanuele<br>90040 Palermo PA, Italia</p>
+                        <a href="https://maps.google.com/?q=Cattedrale+di+Palermo" target="_blank" class="link">Apri in Maps →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Cattedrale di Palermo. Progetto Concept.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
